@@ -1,0 +1,102 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Virtual environments
+.venv/
+venv/
+env/
+.conda/
+
+# Jupyter notebooks and editor settings
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.swp
+
+# Medical imaging data and annotations
+data/
+datasets/
+db/
+imagesTr/
+imagesTs/
+labelsTr/
+labelsTs/
+*.nii
+*.nii.gz
+*.dcm
+*.nrrd
+*.mha
+*.mhd
+*.raw
+*.h5
+*.hdf5
+*.npy
+*.npz
+
+# Private case lists
+splits/
+*case_list*
+*patient_list*
+
+# Model checkpoints and pretrained weights
+checkpoints/
+pretrained/
+weights/
+*.pt
+*.pth
+*.ckpt
+*.model
+*.pkl
+*.onnx
+*.safetensors
+*.bin
+
+# Training outputs and experiment records
+outputs/
+outputs_final/
+outpus/
+results/
+result2/
+logs/
+runs/
+records_main/
+archive_runs/
+predictions/
+visualization/
+*.log
+events.out.tfevents.*
+
+# Archives and temporary files
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.bak
+*.bak_*
+*.tmp
+*~
+
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+.netrc
+.pypirc
+
+# Operating system files
+.DS_Store
+Thumbs.db

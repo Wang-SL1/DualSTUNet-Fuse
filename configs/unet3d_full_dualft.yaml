@@ -1,0 +1,64 @@
+# Final-stage DualSTUNet-Fuse fine-tuning with branch-specific learning rates.
+# Repro helper: scripts/inject_stunet_into_softmix.py writes the init checkpoint first.
+experiment_name: unet3d_full
+data:
+  data_root: data/Dataset123_LA
+  train_split: splits/train.txt
+  val_split: splits/val.txt
+  intensity_mode: mednet
+  spacing_mode: none
+model:
+  name: unet3d
+  in_channels: 1
+  out_channels: 2
+  channels: [16, 32, 64, 128, 256]
+  strides: [2, 2, 2, 2]
+  num_res_units: 2
+  norm: INSTANCE
+  use_amrux_encoder: true
+  use_msca_encoder: false
+  amrux_lite: false
+  amrux_scale_init: 0.0
+  use_swin_fusion: false
+  use_mednet_fusion: false
+  use_stunet_fusion: true
+  stunet_variant: S
+  stunet_path: pretrained/stunet/small_ep4k.model
+  stunet_finetune_ckpt: outputs_final/unet3d_swin_fusion_hardft/checkpoints/best.pt
+  freeze_stunet: true
+  transfer_organ_head: false
+  stu_init_weight: 0.45
+  deep_supervision: true
+  use_cascade_refine: false
+  roi_size: 96
+  init_checkpoint: outputs_final/softmix_stu_hardft_init.pt
+  freeze_warm_body: true
+  freeze_warm_ux_only: false
+train:
+  epochs: 30
+  batch_size: 1
+  num_workers: 2
+  lr: 0.000008
+  weight_decay: 0.00001
+  dual_lr_mult: 1.0
+  stunet_lr_mult: 0.0
+  roi_size: [96, 96, 96]
+  val_every: 5
+  num_crop_samples: 2
+  crop_pos: 3
+  crop_neg: 1
+  in_process_val: true
+  thread_workers: 2
+  sw_batch_size: 4
+  val_overlap: 0.625
+  use_tf32: true
+  use_compile: false
+  save_every: 10
+  scheduler: cosine
+  warmup_epochs: 2
+  min_lr: 0.000001
+  loss: dice_ce_tversky
+  tversky_weight: 0.35
+  aux_weights: [0.3, 0.2, 0.1]
+  post_largest_cc: true
+  seed: 2096
